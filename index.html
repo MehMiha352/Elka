@@ -42,7 +42,7 @@ const SIZE = isTouch ? 630 : 805;
 // kDensity — множитель плотности точек (твой стиль: k = кратность)
 const kDensity = isTouch ? 0.6 : 1.0;
 
-const W = H = SIZE;
+   const W = SIZE, H = SIZE;
 const CW = 5, CH = 7;                 // размер одной символьной ячейки в пикселях
 const COLS = W / CW, ROWS = H / CH;   // 161x115 на десктопе, 126x90 на телефоне
 
@@ -240,7 +240,7 @@ function buildScene(){
 // поворот
 function fixBows(){
   let cursor = P.length/3;
-  for (const [deg, dist, size, yawDeg, , rib, delay] of GIFTS){
+  for (const [deg, dist, size, yawDeg, , rib, delay] of [...GIFTS].reverse()){
     const a = deg*Math.PI/180, yaw = yawDeg*Math.PI/180;
     const [sx, sy, sz] = size;
     const bx = dist*Math.cos(a), by = BASE_Y + sy/2, bz = dist*Math.sin(a);
